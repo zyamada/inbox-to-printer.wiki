@@ -117,12 +117,14 @@ Now, we'll edit the configuration file to suit our printing needs. To do this, u
 
 Once our configuration file is open in our text editor, we'll proceed to fill in the blank information. The configuration file comes with blank configurations for two printers but you can add as many more as you'd like, or as few as one.
 
-In order to configure the system to:
+For this example, we want to:
 
 * Only print email sent from "system@example.com" to "printer@example.com" via printer-1
-* Print email from anyone that is sent to "other_printer@example.com" via printer-2
+* Print email from anyone with a "@example.com" or "@example.net" email address that is sent to "other_printer@example.com" via printer-2 as long as the subject line **doesn't** begin with the word "spam" or contain the phrase "top secret"
 
-we will use the following configuration file. Note: detailed configuration information can be found here.
+In order to do this, we will set the configuration file to be the following:
+
+ [Note: detailed configuration information can be found here.](https://github.com/zyamada/inbox-to-printer/wiki/Detailed-Configuration)
 
 
 
@@ -131,21 +133,36 @@ we will use the following configuration file. Note: detailed configuration infor
         {
             :host  => "imap.example.com",
             :port => "993",
-            :user => "inbox1@",
-            :pass => "somepassword",
-            :printer => "HP-Color-LaserJet-3800",
-            :valid_senders => ["emailaccount@example.com","@gmail.com$"],
-        :invalid_subject => ["drugs", ".iagra", "free"]
+            :user => "printer@example.com",
+            :pass => "some_password",
+            :printer => "printer1",
+            :valid_senders => ["system@example.com"],
+        :invalid_subjects => []
         },
         {
             :host  => "imap.example.com",
             :port => "993",
-            :user => "user02",
-            :pass => "somepassword",
-            :printer => "HP-Color-LaserJet-3800",
-            :valid_senders => ["ourschool.edu$"],
-            :invalid_subject => []
+            :user => "other_printer@example.com",
+            :pass => "some_other_password",
+            :printer => "printer2",
+            :valid_senders => ["example.com$", "example.net$"],
+            :invalid_subjects => ["^spam", "top secret"]
         }
     ]
 
 ###Step 8: Execute the program
+Now that the program is configured and ready to go, we can execute it. Since Inbox to Printer currently only runs in the foreground, it is helpful to run it under "screen" so that, if needed, you can do other tasks on the same system without opening a new session. If you'd like to use screen, run the following command, otherwise skip it.
+
+`sudo apt-get install screen`
+
+If you decided to install screen, you can run Inbox to Printer with the following command.
+
+`screen ruby inbox-to-printer -v` 
+
+otherwise
+
+`ruby inbox-to-printer -v`
+
+The -v switch at the end of the command tells the program to write its' log messages to the console as well as to the log file: app.log
+
+At this point you should  have Inbox To Printer successfully configured and running. Good luck!
