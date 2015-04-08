@@ -163,4 +163,6 @@ Otherwise:
 
 The -v switch at the end of the command tells the program to write its' log messages to the console as well as to the log file: app.log
 
-At this point you should  have Inbox To Printer successfully configured and running. Good luck!
+At this point you should  have Inbox To Printer successfully configured and running. If you decided to use screen, you can press "CTRL-A" then "D" on your keyboard to detach screen from your current session and the command `screen -r` to reattach it.
+
+Thank you for using Inbox to Printer. Good luck!
