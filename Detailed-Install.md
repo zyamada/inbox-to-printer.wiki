@@ -1,10 +1,8 @@
 # Detailed Install Guide
 
-In this article we will be going through the process for configuring Inbox To Printer on an Debian (Specifically Ubuntu in this case) system that has just been installed. The guide is generalized to work for most systems, but all examples are for a scenario where we would be setting up a system with two HP printers.
+In this article we will be going through the process for configuring Inbox To Printer on an Debian (specifically, Ubuntu in this case) system that has just been installed. This guide is generalized to work for most systems, but all examples are for a scenario where we would be setting up a system with two HP printers on the aforementioned Ubuntu OS. We'll be configuring Inbox To Mail to print email from one inbox to one printer, and from the other inbox to the other. 
 
-We'll be setting up two printers via IP printing and setting up Inbox To Mail to print email from one inbox to one printer, and from the other inbox to the other. 
-
-This guide should take you step-by-step through the process of setting in up everything you need to successfully use Inbox To Mail on a Debian based system with HP printers. For other systems the process is the same but the commands themselves may vary. 
+For other non-Debian systems the install and setup process is more or less the same but the commands themselves may vary. 
 
 ##Outline
 In the most basic sense, in order to use Inbox To Printer on a newly installed system you would need to do the following:
@@ -12,7 +10,7 @@ In the most basic sense, in order to use Inbox To Printer on a newly installed s
 1. Install CUPS
 2. Install printer drivers
 3. Add printers to the system
-4. Install prerequisite packages for Inbox to Printer (Ruby, Bundler, make, build-essential(debian) /"Development Tools" group (fedora), zlibc, zlibc-dev)
+4. Install prerequisite packages for Inbox to Printer (Ruby, Bundler, make, build-essential (Debian) /"Development Tools" group (Fedora), zlibc, zlibc-dev)
 5. Clone the repo to your server
 6. Install required Ruby Gems via Bundler
 7. Edit conf.rb with your configuration
@@ -38,18 +36,18 @@ Now that the proper drivers are installed, we will search for which drivers our 
 
 `lpinfo --make-and-model 'LaserJet 600' -m`
 
-You should get output that looks similiar to
+You should get output that looks similar to:
 
     postscript-hp:0/ppd/hplip/HP/hp-laserjet_600_m601_m602_m603-ps.ppd HP LaserJet 600 M601 M602 M603 Postscript (recommended)
     postscript-hp:1/ppd/hplip/HP/hp-laserjet_600_m601_m602_m603-ps.ppd HP LaserJet 600 M601 M602 M603 Postscript (recommended)
     postscript-hp:2/ppd/hplip/HP/hp-laserjet_600_m601_m602_m603-ps.ppd HP LaserJet 600 M601 M602 M603 Postscript (recommended)
 
 
-We'll use the lpadmin command to add our printer to the server
+Now that we know what driver we need we'll use the lpadmin command to add our printer to the server
 
 `lpadmin -E -p printer-1 -v socket://1.2.3.4 -m postscript-hp:0/ppd/hplip/HP/hp-laserjet_600_m601_m602_m603-ps.ppd -L "LaserJet 600" -E`
 
-Let's verify that the printer added using the lpstat command 
+Let's verify that the printer was successfully added by using the lpstat command 
 
 `lpstat -p -l`
 
@@ -61,7 +59,7 @@ Now we will do this again for the second printer that we'd like to add.
 
 `lpadmin -E -p printer-2 -v socket://5.6.7.8 -m postscript-hp:0/ppd/hplip/HP/hp-laserjet_600_m601_m602_m603-ps.ppd -L "LaserJet 600" -E`
 
-When we check lpstat, we should output similar to the following
+When we run the same lpstat command again, we should see output similar to the following:
 
     printer printer-1 is idle.  enabled since Wed 08 Apr 2015 11:36:25 AM PDT
     printer printer-2 is idle.  enabled since Wed 08 Apr 2015 11:36:25 AM PDT
@@ -74,13 +72,13 @@ Now that our printers are successfully added to the server, we will verify this 
 
 `echo "This is a test page" > test.txt`
 
-Then to print the test page
+Then to print the test page:
 
 `lp -d printer-1 test.txt`
 
 `lp -d printer-2 test.txt`
 
-A test page saying, "This is a test page" should now on be printing on both printers. If this happened, everything up to this point has run successfully and we're ready to setup Inbox to Mail
+A test page saying, "This is a test page" should now on be printing on both printers. If this happened, everything up to this point has run successfully and we're ready to setup Inbox to Mail!
 
 ###Step 4: Install prerequisite packages for Inbox to Printer
 
@@ -97,10 +95,10 @@ To download the Inbox to Printer files to your server, simply use git to clone t
 
 `git clone https://github.com/zyamada/inbox-to-printer.git`
 
-There should now be a folder "inbox-to-printer" in your current directory. Move into this directory. 
+There should now be a folder "inbox-to-printer" in your current directory. Move into this directory  (`cd inbox-to-printer`). 
 
 ###Step 6: Install required Ruby Gems via Bundler
-In order to "install" Inbox to Printer, we don't need to actually install Inbox To Printer itself, just the required Ruby libraries. We do this by executing
+In order to "install" Inbox to Printer, we don't need to actually install Inbox To Printer itself, just the required Ruby libraries. We do this by executing:
 
 `bundle install`
 
@@ -151,15 +149,15 @@ In order to do this, we will set the configuration file to be the following:
     ]
 
 ###Step 8: Execute the program
-Now that the program is configured and ready to go, we can execute it. Since Inbox to Printer currently only runs in the foreground, it is helpful to run it under "screen" so that, if needed, you can do other tasks on the same system without opening a new session. If you'd like to use screen, run the following command, otherwise skip it.
+Now that the program is configured and ready to go, we can execute it. Since Inbox to Printer currently only runs in the foreground, it is helpful to run it under "screen" so that, if needed, you can do other tasks on the same system without opening a new session. If you'd like to use screen, run the following command, otherwise skip it:
 
 `sudo apt-get install screen`
 
-If you decided to install screen, you can run Inbox to Printer with the following command.
+If you decided to install screen, you can run Inbox to Printer with the following command:
 
 `screen ruby inbox-to-printer -v` 
 
-otherwise
+Otherwise:
 
 `ruby inbox-to-printer -v`
 
