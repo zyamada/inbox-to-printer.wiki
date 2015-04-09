@@ -1,6 +1,22 @@
 #Detailed Configuration Information
 This document outlines the options in the conf.rb configuration file and provides details descriptions on what each option does and how to properly use them. 
 
+##$log_level
+Data type: String
+
+$log_level can be set to either "all", "error", or "none". Each level determines the type of messages that will be written to the log file. The three types of messages that are used in Inbox to Printer are:
+* "system" - Messages regarding events such as system start up and shut down.
+* "error" - Messages regarding errors such as being unable to connect or authenticate against and IMAP server or an email not meeting filter criteria. 
+* "info" - Messages regarding most steps of the program process including successfully connecting to and authenticating against an IMAP server as well as various stages of retrieving and printing mail.  
+
+Each level has the following properties
+* "all" - All system messages, error, and info messages will be written to the log file.
+* "error" - All system messages and error messages will be written to the log file.
+* "none" - No messages will be written to the log file.
+
+This setting does not affect the -v flag and output to the console via STDOUT. 
+
+
 ##$speedup
 Data type: Boolean
 
@@ -148,6 +164,7 @@ Information for each key of the hash follows.
 ##Examples of valid configurations
 Single printer with speedup. Print all emails
 
+    $log_level = "error"
     $speedup = true
     $delay = 20
     @inboxes = [
@@ -164,6 +181,7 @@ Single printer with speedup. Print all emails
 
 Three printers with speedup. Route each inbox to its' own printer. Only print email from service@example.com
 
+    $log_level = "error"
     $speedup = true
     $delay = 20
     @inboxes = [
@@ -199,6 +217,7 @@ Three printers with speedup. Route each inbox to its' own printer. Only print em
 
 Two printers without speedup. Route each inbox to its' own printer. Only print emails from any "from:" address, but only with subject lines containing "System Message" (we'll use negative look-arounds for an "inverse" RegEx pattern)
     
+    $log_level = "error"
     $speedup = false
     $delay = 20
     @inboxes = [
