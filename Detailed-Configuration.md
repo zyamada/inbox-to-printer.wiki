@@ -179,7 +179,7 @@ Single printer with speedup. Print all emails
         },
     ]
 
-Three printers with speedup. Route each inbox to its' own printer. Only print email from service@example.com
+Three printers with speedup. Route each inbox to its own printer. Only print email from service@example.com
 
     $log_level = "error"
     $speedup = true
@@ -215,7 +215,7 @@ Three printers with speedup. Route each inbox to its' own printer. Only print em
     ]
 
 
-Two printers without speedup. Route each inbox to its' own printer. Only print emails from any "from:" address, but only with subject lines containing "System Message" (we'll use negative look-arounds for an "inverse" RegEx pattern)
+Two printers without speedup. Route each inbox to its own printer. Only print emails from any "from:" address, but only with subject lines containing "System Message" (we'll use negative look-arounds for an "inverse" RegEx pattern)
     
     $log_level = "error"
     $speedup = false
