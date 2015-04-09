@@ -89,7 +89,7 @@ Information for each key of the hash follows.
 </tr>
 </table>
 
-**:printer**
+###:printer
 <table>
 <tr>
     <td>Data Type</td>
@@ -146,9 +146,9 @@ Information for each key of the hash follows.
 </table>
 
 ##Examples of valid configurations
-Single printer. Print all emails
+Single printer with speedup. Print all emails
 
-
+    $speedup = true
     $delay = 20
     @inboxes = [
         {
@@ -162,9 +162,9 @@ Single printer. Print all emails
         },
     ]
 
-Three printers. Route each inbox to its' own printer. Only print email from service@example.com
+Three printers with speedup. Route each inbox to its' own printer. Only print email from service@example.com
 
-
+    $speedup = true
     $delay = 20
     @inboxes = [
         {
@@ -197,8 +197,9 @@ Three printers. Route each inbox to its' own printer. Only print email from serv
     ]
 
 
-Two printers. Route each inbox to its' own printer. Only print emails from any "from:" address, but only with subject lines containing "System Message" (we'll use negative look-arounds for an "inverse" RegEx pattern)
-
+Two printers without speedup. Route each inbox to its' own printer. Only print emails from any "from:" address, but only with subject lines containing "System Message" (we'll use negative look-arounds for an "inverse" RegEx pattern)
+    
+    $speedup = false
     $delay = 20
     @inboxes = [
         {
