@@ -1,6 +1,11 @@
 #Detailed Configuration Information
 This document outlines the options in the conf.rb configuration file and provides details descriptions on what each option does and how to properly use them. 
 
+##$speedup
+Data type: Boolean
+
+If $speedup is true then the system will decrease the amount of time it waits between checking inboxes by one second per successful check. If the system is unable to check an inbox for any reason it will return to the original delay time and begin the count-down again.
+
 ##$delay
 Data type: integer 
 
